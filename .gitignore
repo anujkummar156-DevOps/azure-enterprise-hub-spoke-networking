@@ -1,0 +1,24 @@
+# Terraform state & cache
+*.tfstate
+*.tfstate.*
+.terraform/
+.terraform.lock.hcl
+*.tfplan
+
+# Variable & environment files (exclude examples)
+*.tfvars
+!*.tfvars.example
+.env
+.env.*
+
+# Crash logs & IDE artifacts
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

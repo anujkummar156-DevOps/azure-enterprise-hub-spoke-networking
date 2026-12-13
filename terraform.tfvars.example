@@ -1,0 +1,22 @@
+location                 = "eastus2"
+environment_prefix       = "ent"
+hub_address_space        = ["10.0.0.0/16"]
+spoke_dev_address_space  = ["10.10.0.0/16"]
+spoke_prod_address_space = ["10.20.0.0/16"]
+
+enable_vpn_gateway    = true
+onprem_address_spaces = ["172.16.0.0/12", "192.168.100.0/24"]
+onprem_vpn_gateway_ip = "203.0.113.10"
+# Supply sensitive values via environment variables:
+# export TF_VAR_vpn_shared_key="<replace-with-strong-ipsec-psk>"
+# export TF_VAR_sql_admin_password="<replace-with-strong-password>"
+
+p2s_client_address_pool = ["172.20.0.0/24"]
+p2s_aad_tenant_id       = "00000000-0000-0000-0000-000000000000"
+
+tags = {
+  Architecture = "Hub-and-Spoke"
+  Environment  = "Enterprise-Core"
+  ManagedBy    = "Terraform"
+  Owner        = "Platform-Networking"
+}
